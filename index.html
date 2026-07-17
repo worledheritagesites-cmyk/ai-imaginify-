@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Studio Workspace</title>
+    <!-- Tailwind CSS ለዲዛይኑ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-6">
+
+    <!-- የራስጌ አርዕስት -->
+    <header class="mb-6">
+        <h1 class="text-2xl font-black tracking-tight text-white">Creative Studio Workspace</h1>
+    </header>
+
+    <!-- ዋናው ክፍል (Grid Layout) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
+        
+        <!-- የግራ ጎን መቆጣጠሪያ (Generation Architect) -->
+        <section class="lg:col-span-5 bg-[#111827] border border-[#1f2937] rounded-xl p-5 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <span class="text-purple-500 font-bold">⚙️</span>
+                    <h2 class="text-lg font-bold text-gray-200">Generation Architect</h2>
+                </div>
+
+                <!-- የሞዴል ምርጫ -->
+                <div class="mb-5">
+                    <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Generative Model Core</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="bg-[#1e1b4b] border-2 border-purple-600 text-white rounded-lg p-3 text-center transition-all">
+                            <div class="text-[10px] font-bold text-purple-400">IMAGEN</div>
+                            <div class="text-sm font-bold">Imagen 3.0 Core</div>
+                        </button>
+                        <button class="bg-[#1f2937] border border-gray-700 text-gray-400 rounded-lg p-3 text-center opacity-60 cursor-not-allowed">
+                            <div class="text-[10px] font-bold">FLASH IMG</div>
+                            <div class="text-sm font-bold">Gemini 3.1 Fast</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ፕሮምፕት መፃፊያ -->
+                <div class="mb-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Prompt Idea Script</label>
+                        <button class="text-xs bg-[#312e81] text-purple-300 px-2 py-1 rounded-md font-bold">✨ Magic Enhance</button>
+                    </div>
+                    <textarea id="promptInput" class="w-full bg-[#0b0f19] border border-gray-700 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-purple-500 transition-colors" rows="4">eyes, colorful outfit, joyful smile, cinematic lighting, Pixar-inspired style, ultra detailed, soft global illumination, vibrant colors, high-quality CGI, 8K, masterpiece</textarea>
+                </div>
+
+                <!-- አስፔክት ሬሺዮ (Aspect Ratio) -->
+                <div class="mb-5">
+                    <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Canvas Aspect Ratio</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button class="bg-[#1f2937] border border-purple-500 text-white p-2 rounded text-center text-xs font-semibold">1:1</button>
+                        <button class="bg-[#1f2937] border border-gray-700 text-gray-400 p-2 rounded text-center text-xs font-semibold">16:9</button>
+                        <button class="bg-[#1f2937] border border-gray-700 text-gray-400 p-2 rounded text-center text-xs font-semibold">9:16</button>
+                        <button class="bg-[#1f2937] border border-gray-700 text-gray-400 p-2 rounded text-center text-xs font-semibold">4:3</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ማመንጫ ቁልፍ -->
+            <button id="generateBtn" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                <span>🪄</span> Manifest Composition
+            </button>
+        </section>
+
+        <!-- የቀኝ ጎን ማሳያ (Live Workspace Viewport) -->
+        <section class="lg:col-span-7 bg-[#111827] border border-[#1f2937] rounded-xl p-5 flex flex-col justify-between min-h-[400px]">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-2.5 h-2.5 bg-blue-500 rounded-full animate-pulse"></span>
+                <h2 class="text-lg font-bold text-gray-200">Live Workspace Viewport</h2>
+            </div>
+
+            <!-- ምስሉ የሚታይበት ቦታ -->
+            <div class="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-gray-800 rounded-lg p-6 relative overflow-hidden min-h-[300px]">
+                
+                <div id="placeholder" class="text-center transition-all duration-300">
+                    <div class="text-5xl mb-4">🎨</div>
+                    <h3 class="text-lg font-bold text-gray-400">No Manifested Composition</h3>
+                    <p class="text-sm text-gray-500 max-w-sm mt-1">Configure your generation preferences and click Manifest Composition to generate.</p>
+                </div>
+
+                <!-- በኮድ የሚመጣው ምስል እዚህ ይጫናል -->
+                <div id="imageWrapper" class="hidden w-full h-full flex items-center justify-center">
+                    <img id="resultImage" class="max-w-full max-h-[450px] rounded-lg shadow-2xl object-contain border border-gray-800" src="" alt="Generated Artwork">
+                </div>
+
+                <!-- በመጫን ላይ እያለ የሚሽከረከር ማሳያ -->
+                <div id="loadingSpinner" class="hidden flex flex-col items-center justify-center space-y-3">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-500"></div>
+                    <p class="text-sm text-purple-400 font-medium">Drafting magic composition...</p>
+                </div>
+            </div>
+
+            <!-- የስህተት መልእክት ማሳያ (Toast Alert) -->
+            <div id="errorToast" class="hidden mt-4 bg-red-950/50 border border-red-500/50 rounded-lg p-3 flex items-start gap-3">
+                <span class="text-red-400">⚠️</span>
+                <div class="text-xs text-red-300 flex-1" id="errorMessage">
+                    Rendering Failed: API Key issue.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- የስራ ሂደቱን የሚመራው ጃቫስክሪፕት -->
+    <script>
+        const generateBtn = document.getElementById('generateBtn');
+        const promptInput = document.getElementById('promptInput');
+        const placeholder = document.getElementById('placeholder');
+        const imageWrapper = document.getElementById('imageWrapper');
+        const resultImage = document.getElementById('resultImage');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const errorToast = document.getElementById('errorToast');
+        const errorMessage = document.getElementById('errorMessage');
+
+        generateBtn.addEventListener('click', async () => {
+            const prompt = promptInput.value.trim();
+            if (!prompt) return;
+
+            // አኒሜሽኖችን ማሳያ/ማጥፊያ
+            placeholder.classList.add('hidden');
+            imageWrapper.classList.add('hidden');
+            errorToast.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+            generateBtn.disabled = true;
+            generateBtn.classList.add('opacity-50');
+
+            try {
+                // በ Vercel በኩል ወደ ጀርባው (Backend) የደህንነት መስመር እንልካለን
+                const response = await fetch('/api/generate-image', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: prompt })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.imageUrl) {
+                    resultImage.src = data.imageUrl;
+                    imageWrapper.classList.remove('hidden');
+                } else {
+                    throw new Error(data.error || 'Failed to render image.');
+                }
+            } catch (error) {
+                errorMessage.textContent = `Rendering Failed: ${error.message}`;
+                errorToast.classList.remove('hidden');
+                placeholder.classList.remove('hidden');
+            } finally {
+                loadingSpinner.classList.add('hidden');
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('opacity-50');
+            }
+        });
+    </script>
+</body>
+</html>
